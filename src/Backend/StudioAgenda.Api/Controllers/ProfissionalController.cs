@@ -4,6 +4,7 @@ using StudioAgenda.Application.UseCases.Agenda.LeituraAgenda;
 using StudioAgenda.Application.UseCases.Profissional.Registrar;
 using StudioAgenda.Communication.Respostas;
 using StudioAgenda.Domain.Dtos.Requisicoes;
+using StudioAgenda.Domain.Repositorios.Profissional;
 
 namespace StudioAgenda.Api.Controllers
 {
@@ -25,6 +26,15 @@ namespace StudioAgenda.Api.Controllers
         {
             var resposta = await profissionalUseCase.Execute();
             return Ok(resposta);
+        }
+
+        [HttpGet("profissionais")]
+        [ProducesResponseType(typeof(RespostaPerfilUsuarioJson), StatusCodes.Status200OK)]
+
+        public async Task<IActionResult> Profissionais([FromServices] ILeituraProfissionalRepository profissionalRepository)
+        {
+            var profissionais = await profissionalRepository.ListarProfissionais();
+            return Ok(profissionais);
         }
     }
 }

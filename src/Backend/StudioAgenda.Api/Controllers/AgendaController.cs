@@ -49,5 +49,7 @@ namespace StudioAgenda.Api.Controllers
             return NoContent();
         }
        
+        //crir servico para finalizar a cliente. 
+        
     }
 }

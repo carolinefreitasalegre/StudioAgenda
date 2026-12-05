@@ -52,7 +52,9 @@ public static class Injecaodependencias
         {
             var expirationTime = configuration.GetValue<uint>("Jwt:ExpirationTimeMinutes");
             var signingKey = configuration.GetValue<string>("Jwt:SigningKey")!;
-            
+
+            Console.WriteLine($"JWT ExpirationTimeMinutes carregado: {expirationTime}");
+
             return new JwtTokenHandler(expirationTime, signingKey);
         });
 

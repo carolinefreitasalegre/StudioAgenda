@@ -23,11 +23,16 @@ internal class ProfissionalRepository : IRegistrarProfissionalRepository, ILeitu
         return await _context.profissionais.AnyAsync(profissional => profissional.Email.Equals(email));
     }
 
+    public async Task<List<Profissional>> ListarProfissionais()
+    {
+        return await _context.profissionais.AsNoTracking().OrderBy(profissional => profissional.Nome).ToListAsync();
+    }
+
     public async Task<bool> ExisteProfissionalAtivoId(Guid id)
     {
         return await  _context.profissionais.AnyAsync(profissional => profissional.Id == id);
     }
-
+    
     public async Task<Profissional?> ObterViaEmail(string email)
     {
         return await _context.profissionais.FirstOrDefaultAsync(profissional => profissional.Email.Equals(email));

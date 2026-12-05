@@ -39,6 +39,7 @@ public class EditarAgendaCliente : IEditarAgendaCliente
         
         agendaEditada.Data = dados.Data;     
         agendaEditada.HoraInicio = dados.HoraInicio;
+        agendaEditada.HoraFim = dados.HoraFim;
         agendaEditada.Servico = dados.Servico;
         
         _repository.EditarAgendaCliente(agendaEditada);

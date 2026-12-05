@@ -13,6 +13,16 @@ using StudioAgenda.Domain.Repositorios.Profissional;
 using StudioAgenda.Domain.Seguranca.Tokens;
 using StudioAgenda.Infrastructure;
 
+
+
+var envPath = Path.GetFullPath(
+    "../../../../.env",
+    Directory.GetCurrentDirectory()
+);
+
+DotNetEnv.Env.Load(envPath);
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddMvc(opt => opt.Filters.Add<ExceptionFilters>());
@@ -50,7 +60,11 @@ builder.Services.AddScoped<IAccessTokenProvider, HttpContextTokenProvider>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(jwtoptions =>
     {
-        var signingKey = builder.Configuration.GetValue<string>("Jwt:SigningKey")!;
+        var signingKey = builder.Configuration["Jwt:SigningKey"];
+
+        Console.WriteLine(
+            $"JWT SigningKey carregada: {!string.IsNullOrEmpty(signingKey)}"
+        );
 
         jwtoptions.TokenValidationParameters = new()
         {
@@ -122,7 +136,22 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 await context.Response.WriteAsJsonAsync(response);
             }
         };
+
+        
     });
+
+const string front = "PermitirFron";
+
+builder.Services.AddCors(opt =>
+{
+    opt.AddPolicy(front, policy =>
+    {
+        policy.WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [])
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 
 builder.Services.AddHttpContextAccessor();
 var app = builder.Build();
@@ -134,10 +163,14 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+
 if (!app.Environment.IsEnvironment("Tests"))
 {
     app.UseHttpsRedirection();
 }
+
+app.UseCors(front);
+
 
 app.UseAuthorization();
 //aqui o autorization

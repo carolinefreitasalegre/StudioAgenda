@@ -6,6 +6,7 @@ using StudioAgenda.Domain.Enums;
 using StudioAgenda.Domain.Identidade;
 using StudioAgenda.Domain.Repositorios;
 using StudioAgenda.Domain.Repositorios.Agenda;
+using StudioAgenda.Domain.Repositorios.Profissional;
 using StudioAgenda.Exceptions.ExceptionsBase;
 
 namespace StudioAgenda.Application.UseCases.Agenda;
@@ -16,14 +17,16 @@ public class RegistrarAgenda : IRegistrarAgenda
     private readonly IRegistrarAgendaRepository _repository;
     private readonly ILeituraAgendaRepository _leituraAgendaRepository;
     private readonly IUsuarioLogado _usuarioLogado;
+    private ILeituraProfissionalRepository _profissionalRepository;
 
     public RegistrarAgenda(IUnitOfWork unitOfWork, IRegistrarAgendaRepository repository, 
-        IUsuarioLogado usuarioLogado, ILeituraAgendaRepository leituraAgendaRepository)
+        IUsuarioLogado usuarioLogado, ILeituraAgendaRepository leituraAgendaRepository, ILeituraProfissionalRepository profissionalRepository)
     {
         _unitOfWork = unitOfWork;
         _repository = repository;
         _usuarioLogado = usuarioLogado;
         _leituraAgendaRepository = leituraAgendaRepository;
+        _profissionalRepository =  profissionalRepository;
     }
 
     public async Task<RespostaRegistroAgendaJson> Execute(RequisicaoRegistrarAgenda dados)
@@ -31,16 +34,17 @@ public class RegistrarAgenda : IRegistrarAgenda
         await ValidarDadosEntrada(dados);
     
         var id = await _usuarioLogado.PegarCliente();
-  
+        
+
         var agendaRegistrada = dados.Adapt<Domain.Entidades.Agenda>();
-     
-        agendaRegistrada.ClienteId = id.Id;
       
         await _repository.RegistrarAgenda(agendaRegistrada);
      
         await _unitOfWork.Commit();
         
-        return agendaRegistrada.Adapt<RespostaRegistroAgendaJson>();
+        var resposta = agendaRegistrada.Adapt<RespostaRegistroAgendaJson>();
+        resposta.Id = agendaRegistrada.Id;
+        return resposta;
     }
 
     private async Task ValidarDadosEntrada(RequisicaoRegistrarAgenda dados)

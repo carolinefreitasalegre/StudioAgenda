@@ -21,7 +21,14 @@ public class LeituraAgendaPorClienteUseCase : ILeituraAgendaPorClienteUseCase
         var usuario = await _usuarioLogado.PegarCliente();
         var agenda = await _repository.AgendaPorIdCliente(usuario.Id);
    
-        return agenda.Adapt<IReadOnlyList<RespostaRegistroAgendaJson>>();
+        var resposta = agenda.Select(item =>
+        {
+            var registro = item.Adapt<RespostaRegistroAgendaJson>();
+            registro.Id = item.Id;
+            return registro;
+        }).ToList();
+
+        return resposta;
     }
     
     

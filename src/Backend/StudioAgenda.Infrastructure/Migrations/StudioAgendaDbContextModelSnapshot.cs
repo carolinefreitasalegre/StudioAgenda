@@ -46,6 +46,10 @@ namespace StudioAgenda.Infrastructure.Migrations
                     b.Property<Guid>("ProfissionalId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ProfissionalNome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("Servico")
                         .HasColumnType("int");
 
@@ -126,7 +130,7 @@ namespace StudioAgenda.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("StudioAgenda.Domain.Entidades.Profissional", "Profissional")
-                        .WithMany("MinhaAgenda")
+                        .WithMany()
                         .HasForeignKey("ProfissionalId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -134,11 +138,6 @@ namespace StudioAgenda.Infrastructure.Migrations
                     b.Navigation("Cliente");
 
                     b.Navigation("Profissional");
-                });
-
-            modelBuilder.Entity("StudioAgenda.Domain.Entidades.Profissional", b =>
-                {
-                    b.Navigation("MinhaAgenda");
                 });
 #pragma warning restore 612, 618
         }
