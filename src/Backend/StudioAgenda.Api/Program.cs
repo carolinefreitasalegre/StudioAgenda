@@ -16,7 +16,7 @@ using StudioAgenda.Infrastructure;
 
 
 var envPath = Path.GetFullPath(
-    "../../../../.env",
+    "../../../.env",
     Directory.GetCurrentDirectory()
 );
 
