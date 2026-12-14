@@ -20,7 +20,8 @@ A solução segue uma organização em camadas:
 - StudioAgenda.Infrastructure: persistência, banco de dados e integrações.
 - Shared: componentes e recursos compartilhados.
 
-O frontend utiliza tecnologias como Blazor, conforme os módulos existentes.
+O frontend está sendo desenvolvido em um repositório separado, utilizando Vue.js.
+Atualmente, o frontend não faz parte deste repositório.
 
 Antes de sugerir alterações, consulte a implementação atual. Não presuma que funcionalidades ou classes existem sem verificar o código.
 
