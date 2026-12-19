@@ -33,9 +33,9 @@ public class CancelarAgendaUseCase : ICancelarAgendaUseCase
 
         agendaDoUsuario.Status = EStatusAgendamento.Cancelado;
         
-        await _repository.CanelarHorario(agendaDoUsuario);
+        _repository.CanelarHorario(agendaDoUsuario);
 
-        _unitOfWork.Commit();
+        await _unitOfWork.Commit();
     }
 
 }

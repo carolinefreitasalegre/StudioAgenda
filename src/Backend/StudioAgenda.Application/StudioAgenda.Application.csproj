@@ -1,4 +1,20 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="UseCases\Agenda\LeituraAgenda\LeituraAgendaCliente\**" />
+    <Compile Remove="UseCases\Agenda\LeituraAgenda\LeituraAgendaProfissional\**" />
+    <EmbeddedResource Remove="UseCases\Agenda\LeituraAgenda\LeituraAgendaCliente\**" />
+    <EmbeddedResource Remove="UseCases\Agenda\LeituraAgenda\LeituraAgendaProfissional\**" />
+    <None Remove="UseCases\Agenda\LeituraAgenda\LeituraAgendaCliente\**" />
+    <None Remove="UseCases\Agenda\LeituraAgenda\LeituraAgendaProfissional\**" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\StudioAgenda.Domain\StudioAgenda.Domain.csproj" />
@@ -9,23 +25,7 @@
   <ItemGroup>
     <PackageReference Include="FluentValidation" Version="12.1.1" />
     <PackageReference Include="Mapster" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
-      <HintPath>..\..\..\..\..\.nuget\packages\microsoft.extensions.dependencyinjection.abstractions\8.0.0\lib\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="UseCases\Agenda\LeituraAgenda\LeituraAgendaCliente\" />
-    <Folder Include="UseCases\Agenda\LeituraAgenda\LeituraAgendaProfissional\" />
-  </ItemGroup>
-
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
 
 </Project>

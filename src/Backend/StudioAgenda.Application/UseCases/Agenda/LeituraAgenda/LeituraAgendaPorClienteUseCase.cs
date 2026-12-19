@@ -24,7 +24,7 @@ public class LeituraAgendaPorClienteUseCase : ILeituraAgendaPorClienteUseCase
         var resposta = agenda.Select(item =>
         {
             var registro = item.Adapt<RespostaRegistroAgendaJson>();
-            registro.Id = item.Id;
+            registro.ClienteId = item.ClienteId;
             return registro;
         }).ToList();
 

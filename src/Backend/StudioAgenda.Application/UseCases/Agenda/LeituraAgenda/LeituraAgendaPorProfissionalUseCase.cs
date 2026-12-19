@@ -24,7 +24,7 @@ public class LeituraAgendaPorProfissionalUseCase : ILeituraAgendaPorProfissional
        var resposta = agenda.Select(item =>
        {
            var registro = item.Adapt<RespostaRegistroAgendaJson>();
-           registro.Id = item.Id;
+           registro.ProfissionalId = item.ProfissionalId;
            return registro;
        }).ToList();
 

@@ -43,7 +43,6 @@ public class RegistrarAgenda : IRegistrarAgenda
         await _unitOfWork.Commit();
         
         var resposta = agendaRegistrada.Adapt<RespostaRegistroAgendaJson>();
-        resposta.Id = agendaRegistrada.Id;
         return resposta;
     }
 
