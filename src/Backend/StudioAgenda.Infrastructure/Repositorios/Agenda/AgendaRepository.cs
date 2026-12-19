@@ -59,7 +59,7 @@ internal class AgendaRepository : IRegistrarAgendaRepository, ILeituraAgendaRepo
         _context.agendas.Update(agenda);
     }
     
-    public async Task CanelarHorario(Domain.Entidades.Agenda agenda)
+    public void CanelarHorario(Domain.Entidades.Agenda agenda)
     {
          _context.agendas.Update(agenda);
     }

@@ -46,10 +46,6 @@ namespace StudioAgenda.Infrastructure.Migrations
                     b.Property<Guid>("ProfissionalId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("ProfissionalNome")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int?>("Servico")
                         .HasColumnType("int");
 
